@@ -1,0 +1,954 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" style="height: 100%;">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <base href="/" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+
+    <title>شات حمودي للجوال - النظام الملكي | لوكا هوست LukaHost Pro</title>
+    <meta name="description" content="شات حمودي للجوال - أرقى منصة دردشة كتابية وصوتية مع نظام غرف، حائط، بروفايل، زخرفة، وترقيات حصرية من لوكا هوست" />
+    <meta name="keywords" content="شات حمودي, شات حمودي للجوال, لوكا هوست, LukaHost, شات صوتي, زخرفة اسامي, غرف دردشة" />
+    
+    <link rel="canonical" href="https://yuki-chat.github.io/lukahost-web-pro/" />
+    <meta property="og:title" content="شات حمودي للجوال - LukaHost Pro Super Ultra" />
+    <meta property="og:description" content="انضم لأفخم شات عربي كتابي وصوتي بتصميم ملكي وميزات أسطورية متكاملة" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1000&auto=format&fit=crop" />
+
+    <link rel="icon" type="image/x-icon" href="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=200&auto=format&fit=crop" />
+    <meta name="theme-color" content="#0d0f18" />
+
+    <!-- الخطوط والأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>       
+        window.__APP_MODE__ = 'ultra_royal_v2';
+        
+        // بيانات العضوية العليا والمالك الرئيسي (لوكا)
+        window.SUPER_ADMIN_USER = {
+            username: "لوكا",
+            pass: "ئءؤئءؤئءؤ",
+            role: "Owner / LukaHost Creator",
+            badge: "👑 المالك الرئيسي",
+            permissions: ["all"]
+        };
+
+        // غرف افتراضية
+        window.CHAT_ROOMS = [
+            { id: 1, name: "👑 الغرفة الملكية العامة", desc: "الغرفة الرئيسية لجميع الأعضاء والزوار", icon: "fa-crown", users: 12 },
+            { id: 2, name: "🎶 روم الأغاني والميوزك", desc: "استمع وشارك أجمل المقاطع الصرفية", icon: "fa-music", users: 5 },
+            { id: 3, name: "🔥 روم المسابقات والفعاليات", desc: "جوائز وترقيات يومية للأعضاء", icon: "fa-gamepad", users: 8 }
+        ];
+
+        // حائط الشات
+        window.WALL_POSTS = [
+            { id: 1, author: "لوكا", text: "أهلاً بكم في التحديث الأسطوري الجديد لشات حمودي للجوال! أتمنى لكم وقتاً ممتعاً 🔥", time: "منذ 10 دقائق", likes: 15 }
+        ];
+    </script>
+
+    <style>
+        :root {
+            --primary-gold: #ffd700;
+            --gradient-gold: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            --gradient-royal: linear-gradient(135deg, #141e30 0%, #243b55 100%);
+            --gradient-dark: linear-gradient(180deg, #090a0f 0%, #121520 100%);
+            --glass-card: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 215, 0, 0.25);
+            --accent-red: #ff3366;
+            --accent-green: #00e676;
+            --accent-blue: #00d2ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #050608;
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chat-app-container {
+            width: 100%;
+            max-width: 450px;
+            height: 100vh;
+            background: var(--gradient-dark);
+            position: relative;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.9), 0 0 25px rgba(255, 215, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-left: 1px solid var(--glass-border);
+            border-right: 1px solid var(--glass-border);
+        }
+
+        /* BANNER & HERO SECTION */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            height: 170px;
+            background: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: flex-end;
+            padding: 12px;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(180deg, rgba(5, 6, 8, 0.2) 0%, #121520 100%);
+        }
+
+        .hero-title {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-title img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-gold);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+            object-fit: cover;
+        }
+
+        .hero-title h1 {
+            font-size: 19px;
+            font-weight: 900;
+            margin: 0;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        /* MARQUEE & QUICK LINKS */
+        .marquee-box {
+            background: rgba(0, 0, 0, 0.6);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 5px 10px;
+            font-size: 12px;
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-quick {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            color: #ddd;
+            padding: 6px 2px;
+            border-radius: 8px;
+            font-size: 11px;
+            text-align: center;
+            text-decoration: none;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+        }
+
+        .btn-quick:hover {
+            background: var(--gradient-gold);
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* LOGIN TABS & INPUTS */
+        .login-tabs {
+            display: flex;
+            margin: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            padding: 4px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 8px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: #aaa;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-gold);
+            color: #000;
+            box-shadow: 0 2px 10px rgba(255, 215, 0, 0.4);
+        }
+
+        .tab-content { padding: 0 12px; }
+
+        .login-pane {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .login-pane.active { display: flex; }
+
+        .custom-input {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .custom-input:focus {
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-entry {
+            background: var(--gradient-gold);
+            color: #000;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(187, 140, 40, 0.4);
+        }
+
+        .btn-entry:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+        }
+
+        /* MAIN CHAT SCREEN */
+        .chat-room {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            background: #090a0f;
+        }
+
+        .top-navbar {
+            padding: 10px 12px;
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .active-room-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-gold);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .msg-card {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 8px 10px;
+            display: flex;
+            gap: 10px;
+            border-right: 3px solid var(--accent-blue);
+        }
+
+        .msg-card.owner {
+            border-right-color: var(--primary-gold);
+            background: rgba(255, 215, 0, 0.06);
+        }
+
+        .msg-card img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--primary-gold);
+            object-fit: cover;
+        }
+
+        .msg-content { flex: 1; }
+
+        .msg-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3px;
+        }
+
+        .msg-author {
+            font-size: 12px;
+            font-weight:bold;
+            color: var(--primary-gold);
+        }
+
+        .msg-text {
+            font-size: 13px;
+            color: #eee;
+            word-break: break-word;
+        }
+
+        .chat-footer {
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            gap: 6px;
+            border-top: 1px solid var(--glass-border);
+            align-items: center;
+        }
+
+        /* BOTTOM NAVIGATION TABS */
+        .bottom-nav {
+            display: flex;
+            background: #000;
+            border-top: 1px solid var(--glass-border);
+            padding: 6px 0;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 10px;
+            color: #888;
+            cursor: pointer;
+            gap: 2px;
+            transition: 0.3s;
+        }
+
+        .nav-item.active, .nav-item:hover {
+            color: var(--primary-gold);
+        }
+
+        .nav-item i { font-size: 16px; }
+
+        /* MODALS & PANELS */
+        .modal-overlay {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(5, 6, 8, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 9999;
+            padding: 15px;
+            flex-direction: column;
+            gap: 12px;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 8px;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 15px;
+            color: var(--primary-gold);
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: #ff3366;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* PROFILE CARD MODAL */
+        .profile-card-preview {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+        }
+
+        .profile-avatar-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-gold);
+            margin: 0 auto 10px auto;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* DECORATION BOX */
+        .deco-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        .deco-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px;
+            border-radius: 6px;
+            font-size: 11px;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .deco-item:hover {
+            border-color: var(--primary-gold);
+            color: var(--primary-gold);
+        }
+
+        /* FOOTER COPYRIGHT */
+        .footer-copyright {
+            text-align: center;
+            padding: 6px;
+            font-size: 10px;
+            color: #666;
+            background: rgba(0, 0, 0, 0.6);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-copyright a {
+            color: var(--primary-gold);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-app-container">
+        
+        <!-- LOGIN & HOME VIEW -->
+        <div id="login-view" style="display: flex; flex-direction: column; height: 100%;">
+            
+            <div class="hero-banner">
+                <div class="hero-overlay"></div>
+                <div class="hero-title">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=200&auto=format&fit=crop" id="main-app-logo" alt="شات حمودي">
+                    <div>
+                        <h1>شات حمودي للجوال</h1>
+                        <span style="font-size: 10px; color: #aaa;">النظام الملكي الفخم Pro | لوكا هوست</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="marquee-box">
+                <marquee direction="right" scrollamount="4">
+                    👑 أهلاً بكم في شات حمودي للجوال - أرقى شات كتابي وصوتي! تم إضافة نظام الغرف، البروفايل الفخم، الزخرفة، والحائط 🔥
+                </marquee>
+            </div>
+
+            <div class="quick-links">
+                <a href="https://yuki-chat.github.io/lukahost-web-pro/" target="_blank" class="btn-quick">
+                    <i class="fa-solid fa-gem"></i> الاشتراكات
+                </a>
+                <a onclick="showRules()" class="btn-quick">
+                    <i class="fa-solid fa-scroll"></i> القوانين
+                </a>
+                <a href="https://yuki-chat.github.io/lukahost-web-pro/" target="_blank" class="btn-quick">
+                    <i class="fa-solid fa-server"></i> لوكا هوست
+                </a>
+                <a onclick="alert('اتصل بالدعم الفني المباشر عبر واتساب لوكا هوست')" class="btn-quick">
+                    <i class="fa-solid fa-headset"></i> الدعم
+                </a>
+            </div>
+
+            <div class="login-tabs">
+                <button class="tab-btn active" onclick="switchTab('guest')"><i class="fa-solid fa-user"></i> دخول زائر</button>
+                <button class="tab-btn" onclick="switchTab('member')"><i class="fa-solid fa-user-check"></i> دخول عضو</button>
+                <button class="tab-btn" onclick="switchTab('register')"><i class="fa-solid fa-user-plus"></i> تسجيل جديد</button>
+            </div>
+
+            <div class="tab-content">
+                <!-- زائر -->
+                <div id="pane-guest" class="login-pane active">
+                    <input type="text" id="guest-name" class="custom-input" placeholder="اكتب الاسم المستعار..." autocomplete="off">
+                    <button class="btn-entry" onclick="handleLogin('guest')">دخول الشات الملكي <i class="fa-solid fa-arrow-left"></i></button>
+                </div>
+
+                <!-- عضو -->
+                <div id="pane-member" class="login-pane">
+                    <input type="text" id="member-name" class="custom-input" placeholder="اسم العضو المسجل">
+                    <input type="password" id="member-pass" class="custom-input" placeholder="كلمة المرور">
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn-entry" style="flex: 1;" onclick="handleLogin('member')">تسجيل الدخول <i class="fa-solid fa-right-to-bracket"></i></button>
+                        <button class="custom-input" style="width: auto; cursor: pointer;" onclick="$(this).toggleClass('active');" title="دخول مخفي">
+                            <i class="fa-solid fa-eye-slash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- تسجيل جديد -->
+                <div id="pane-register" class="login-pane">
+                    <input type="text" id="reg-name" class="custom-input" placeholder="اختر اسم العضوية">
+                    <input type="password" id="reg-pass" class="custom-input" placeholder="اختر كلمة المرور">
+                    <button class="btn-entry" onclick="handleLogin('register')">إنشاء العضوية والدخول <i class="fa-solid fa-sparkles"></i></button>
+                </div>
+            </div>
+
+            <!-- قائمة المتواجدين -->
+            <div style="padding: 10px 12px 4px 12px; font-size: 11px; color: var(--primary-gold); display: flex; justify-content: space-between;">
+                <span><i class="fa-solid fa-circle" style="color: #00ff66; font-size: 8px;"></i> المتواجدون حالياً</span>
+                <span>3 متصل</span>
+            </div>
+
+            <div style="flex: 1; margin: 0 12px 8px 12px; background: rgba(0,0,0,0.3); border-radius: 10px; padding: 8px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.05);">
+                <div style="display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100&auto=format&fit=crop" style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--primary-gold);">
+                    <div style="flex: 1;">
+                        <div style="font-size: 11px; font-weight: bold; color: var(--primary-gold);">👑 لوكا</div>
+                        <div style="font-size: 9px; color: #888;">مالك الشات والمستضيف</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; padding: 4px 0;">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop" style="width: 30px; height: 30px; border-radius: 50%;">
+                    <div style="flex: 1;">
+                        <div style="font-size: 11px; font-weight: bold;">برنسيسة الشات</div>
+                        <div style="font-size: 9px; color: #888;">عضو سوبر</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-copyright">
+                جميع الحقوق محفوظة © 2026 | تطوير <a href="https://yuki-chat.github.io/lukahost-web-pro/" target="_blank">LukaHost Pro</a>
+            </div>
+        </div>
+
+        <!-- MAIN CHAT SCREEN -->
+        <div id="chat-view" class="chat-room">
+            <!-- TOP NAVBAR -->
+            <div class="top-navbar">
+                <div class="active-room-title" id="current-room-display">
+                    <i class="fa-solid fa-crown"></i> 👑 الغرفة الملكية العامة
+                </div>
+                <div style="display: flex; gap: 6px;">
+                    <button id="admin-panel-btn" onclick="openModal('admin-modal')" style="display: none; background: var(--gradient-gold); border: none; border-radius: 6px; padding: 4px 8px; font-weight: bold; font-size: 11px; cursor: pointer;">
+                        <i class="fa-solid fa-shield-halved"></i> الإدارة
+                    </button>
+                    <button onclick="leaveChat()" style="background: rgba(255,0,0,0.2); border: 1px solid red; color: #fff; border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 11px;">
+                        <i class="fa-solid fa-right-from-bracket"></i> خروج
+                    </button>
+                </div>
+            </div>
+
+            <!-- MESSAGES CONTAINER -->
+            <div id="chat-messages" class="chat-messages">
+                <div class="msg-card owner">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100&auto=format&fit=crop" alt="avatar">
+                    <div class="msg-content">
+                        <div class="msg-header">
+                            <span class="msg-author">👑 لوكا (المالك)</span>
+                            <span style="font-size: 9px; color: #888;">الان</span>
+                        </div>
+                        <div class="msg-text">مرحباً بكم جميعاً في شات حمودي للجوال الأسطوري! استمتعوا بكافة المميزات الجديدة 🔥</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHAT INPUT FOOTER -->
+            <div class="chat-footer">
+                <button onclick="openModal('profile-modal')" style="background: transparent; border: none; color: var(--primary-gold); font-size: 18px; cursor: pointer;" title="الملف الشخصي والزخرفة">
+                    <i class="fa-solid fa-user-gear"></i>
+                </button>
+                <input type="text" id="chat-input" class="custom-input" placeholder="اكتب رسالتك الملكية هنا..." onkeypress="if(event.key==='Enter') sendMessage()">
+                <button onclick="sendMessage()" class="btn-entry" style="padding: 0 14px;"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+
+            <!-- BOTTOM NAVIGATION BAR -->
+            <div class="bottom-nav">
+                <div class="nav-item active" onclick="switchNav('chat')">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>الدردشة</span>
+                </div>
+                <div class="nav-item" onclick="openModal('rooms-modal')">
+                    <i class="fa-solid fa-door-open"></i>
+                    <span>الغرف</span>
+                </div>
+                <div class="nav-item" onclick="openModal('wall-modal')">
+                    <i class="fa-solid fa-newspaper"></i>
+                    <span>الحائط</span>
+                </div>
+                <div class="nav-item" onclick="openModal('private-modal')">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>الخاص</span>
+                </div>
+                <div class="nav-item" onclick="openModal('settings-modal')">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>الإعدادات</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: ROOMS & CREATE ROOM -->
+        <div id="rooms-modal" class="modal-overlay">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-door-open"></i> غرف الدردشة وإنشاء غرفة</h3>
+                <button class="close-btn" onclick="closeModal('rooms-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <button class="btn-entry" onclick="$('#create-room-box').toggle();">+ إنشاء غرفة جديدة</button>
+
+            <div id="create-room-box" style="display: none; background: rgba(255,255,255,0.05); padding: 10px; border-radius: 10px; border: 1px solid var(--glass-border); flex-direction: column; gap: 8px;">
+                <input type="text" id="new-room-name" class="custom-input" placeholder="اسم الغرفة الجديدة">
+                <input type="text" id="new-room-desc" class="custom-input" placeholder="وصف الغرفة">
+                <button class="btn-entry" onclick="createNewRoom()">حفظ وإنشاء الغرفة</button>
+            </div>
+
+            <div id="rooms-list-container" style="display: flex; flex-direction: column; gap: 8px; overflow-y: auto;">
+                <!-- سيتم تعبئتها ديناميكياً -->
+            </div>
+        </div>
+
+        <!-- MODAL: PROFILE & DECORATION -->
+        <div id="profile-modal" class="modal-overlay">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-id-card"></i> تعديل البروفايل وزخرفة الاسم</h3>
+                <button class="close-btn" onclick="closeModal('profile-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="profile-card-preview">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100&auto=format&fit=crop" id="preview-avatar" class="profile-avatar-large">
+                <div id="preview-name" style="font-weight: bold; font-size: 15px; color: var(--primary-gold);">اسم المستخدم</div>
+                <div id="preview-status" style="font-size: 11px; color: #aaa; margin-top: 4px;">الحالة الشخصية: لا توجد حالة</div>
+            </div>
+
+            <label style="font-size: 11px; color: var(--primary-gold);">رابط الصورة الشخصية:</label>
+            <input type="text" id="edit-avatar-url" class="custom-input" placeholder="ضع رابط الصورة هنا...">
+
+            <label style="font-size: 11px; color: var(--primary-gold);">الحالة الشخصية (Status):</label>
+            <input type="text" id="edit-status-text" class="custom-input" placeholder="اكتب حالتك...">
+
+            <label style="font-size: 11px; color: var(--primary-gold);">زخرفة الاسم السريعة:</label>
+            <div class="deco-list">
+                <div class="deco-item" onclick="applyDeco(1)">👑 [الاسم] 👑</div>
+                <div class="deco-item" onclick="applyDeco(2)">✨ ♛الاسم♛ ✨</div>
+                <div class="deco-item" onclick="applyDeco(3)">🔥 亗الاسم亗 🔥</div>
+                <div class="deco-item" onclick="applyDeco(4)">⚡ ꧁الاسم꧂ ⚡</div>
+            </div>
+
+            <button class="btn-entry" onclick="saveProfileChanges()">حفظ التعديلات</button>
+        </div>
+
+        <!-- MODAL: WALL / الحائط -->
+        <div id="wall-modal" class="modal-overlay">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-newspaper"></i> حائط المنشورات والتنقلات</h3>
+                <button class="close-btn" onclick="closeModal('wall-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div style="display: flex; gap: 6px;">
+                <input type="text" id="wall-post-input" class="custom-input" placeholder="شارِك منشوراً على الحائط...">
+                <button class="btn-entry" onclick="addWallPost()"><i class="fa-solid fa-plus"></i> نشر</button>
+            </div>
+
+            <div id="wall-posts-container" style="display: flex; flex-direction: column; gap: 10px; overflow-y: auto;">
+                <!-- منشورات الحائط -->
+            </div>
+        </div>
+
+        <!-- MODAL: PRIVATE CHAT / خاص -->
+        <div id="private-modal" class="modal-overlay">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-envelope"></i> المحادثات الخاصة والتنبيهات</h3>
+                <button class="close-btn" onclick="closeModal('private-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div style="font-size: 12px; color: #aaa; text-align: center; margin-top: 20px;">
+                <i class="fa-solid fa-lock" style="font-size: 30px; color: var(--primary-gold); margin-bottom: 10px;"></i>
+                <p>صندوق المحادثات الخاصة مشفر ومحمي برعاية لوكا هوست.</p>
+                <button class="btn-entry" onclick="alert('اختر عضواً من قائمة المتواجدين للبدء بالخاص')">بدء محادثة جديدة</button>
+            </div>
+        </div>
+
+        <!-- MODAL: SETTINGS -->
+        <div id="settings-modal" class="modal-overlay">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-sliders"></i> إعدادات الشات والتنبيهات</h3>
+                <button class="close-btn" onclick="closeModal('settings-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <label style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
+                    <span>تنبيهات الأصوات</span>
+                    <input type="checkbox" checked>
+                </label>
+                <label style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
+                    <span>استلام رسائل الخاص</span>
+                    <input type="checkbox" checked>
+                </label>
+                <label style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
+                    <span>منع الإشارات (Mentions)</span>
+                    <input type="checkbox">
+                </label>
+            </div>
+        </div>
+
+        <!-- MODAL: ADMIN PANEL (لوكا) -->
+        <div id="admin-modal" class="modal-overlay">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-shield-cat"></i> لوحة الإدارة العليا (لوكا)</h3>
+                <button class="close-btn" onclick="closeModal('admin-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div style="font-size: 12px; color: var(--primary-gold);">صلاحيات الإشراف الكاملة:</div>
+                <button class="btn-entry" onclick="alert('تم تفعيل نظام الترقيات الفوري للأعضاء!')">منح ترقية / رتبة ملكية</button>
+                <button class="btn-entry" style="background: var(--accent-red); color: #fff;" onclick="alert('اختر عضواً لطرده أو حظره بالأيبي')">طرد / حظر عضو</button>
+                <button class="btn-entry" style="background: var(--accent-blue); color: #000;" onclick="alert('تم تنظيف الدردشة العامة بنجاح!')">كتم الشات / تطهير الحائط</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT & INTERACTION LOGIC -->
+    <script>
+        let currentUser = {
+            name: "زائر",
+            role: "guest",
+            avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100&auto=format&fit=crop",
+            status: "متواجد في الشات الملكي"
+        };
+
+        function switchTab(type) {
+            $('.tab-btn').removeClass('active');
+            $('.login-pane').removeClass('active');
+
+            if (type === 'guest') {
+                $('.tab-btn').eq(0).addClass('active');
+                $('#pane-guest').addClass('active');
+            } else if (type === 'member') {
+                $('.tab-btn').eq(1).addClass('active');
+                $('#pane-member').addClass('active');
+            } else if (type === 'register') {
+                $('.tab-btn').eq(2).addClass('active');
+                $('#pane-register').addClass('active');
+            }
+        }
+
+        function handleLogin(type) {
+            let name = "";
+            let pass = "";
+
+            if (type === 'guest') {
+                name = $('#guest-name').val().trim();
+            } else if (type === 'member') {
+                name = $('#member-name').val().trim();
+                pass = $('#member-pass').val().trim();
+            } else if (type === 'register') {
+                name = $('#reg-name').val().trim();
+                pass = $('#reg-pass').val().trim();
+            }
+
+            if (!name) {
+                alert("يرجى إدخال الاسم أولاً!");
+                return;
+            }
+
+            if (name === window.SUPER_ADMIN_USER.username) {
+                if (pass !== window.SUPER_ADMIN_USER.pass) {
+                    alert("كلمة المرور غير صحيحة للعضوية العليا!");
+                    return;
+                }
+                currentUser.name = "👑 لوكا";
+                currentUser.role = "owner";
+                $('#admin-panel-btn').show();
+                alert("مرحباً بك يا لوكا! تم دخول الشات بأعلى صلاحيات المالك.");
+            } else {
+                currentUser.name = name;
+                currentUser.role = type;
+                $('#admin-panel-btn').hide();
+            }
+
+            updateProfileCard();
+            renderRooms();
+            renderWallPosts();
+
+            $('#login-view').hide();
+            $('#chat-view').css('display', 'flex');
+        }
+
+        function leaveChat() {
+            $('#chat-view').hide();
+            $('#login-view').show();
+        }
+
+        function sendMessage() {
+            let txt = $('#chat-input').val().trim();
+            if (txt !== "") {
+                let isOwner = currentUser.role === 'owner';
+                let msgHtml = `
+                    <div class="msg-card ${isOwner ? 'owner' : ''}">
+                        <img src="${currentUser.avatar}">
+                        <div class="msg-content">
+                            <div class="msg-header">
+                                <span class="msg-author">${currentUser.name}</span>
+                                <span style="font-size: 9px; color: #888;">الان</span>
+                            </div>
+                            <div class="msg-text">${txt}</div>
+                        </div>
+                    </div>
+                `;
+                $('#chat-messages').append(msgHtml);
+                $('#chat-input').val('');
+                $('#chat-messages').scrollTop($('#chat-messages')[0].scrollHeight);
+            }
+        }
+
+        function openModal(id) { $('#' + id).css('display', 'flex'); }
+        function closeModal(id) { $('#' + id).hide(); }
+
+        /* ROOMS LOGIC */
+        function renderRooms() {
+            let html = "";
+            window.CHAT_ROOMS.forEach(r => {
+                html += `
+                    <div style="background: rgba(255,255,255,0.04); border-radius: 10px; padding: 10px; display: flex; align-items: center; justify-content: space-between; border: 1px solid rgba(255,255,255,0.08);">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fa-solid ${r.icon}" style="font-size: 20px; color: var(--primary-gold);"></i>
+                            <div>
+                                <div style="font-size: 13px; font-weight: bold; color: #fff;">${r.name}</div>
+                                <div style="font-size: 10px; color: #aaa;">${r.desc}</div>
+                            </div>
+                        </div>
+                        <button class="btn-entry" style="padding: 4px 10px; font-size: 11px;" onclick="joinRoom('${r.name}')">دخول</button>
+                    </div>
+                `;
+            });
+            $('#rooms-list-container').html(html);
+        }
+
+        function joinRoom(roomName) {
+            $('#current-room-display').html(`<i class="fa-solid fa-door-open"></i> ${roomName}`);
+            closeModal('rooms-modal');
+            alert("تم الانضمام إلى: " + roomName);
+        }
+
+        function createNewRoom() {
+            let rName = $('#new-room-name').val().trim();
+            let rDesc = $('#new-room-desc').val().trim();
+            if (rName) {
+                window.CHAT_ROOMS.push({ id: Date.now(), name: "🔥 " + rName, desc: rDesc || "غرفة جديدة", icon: "fa-comments", users: 1 });
+                renderRooms();
+                $('#new-room-name').val('');
+                $('#new-room-desc').val('');
+                $('#create-room-box').hide();
+                alert("تم إنشاء الغرفة بنجاح!");
+            }
+        }
+
+        /* PROFILE & DECORATION LOGIC */
+        function updateProfileCard() {
+            $('#preview-name').text(currentUser.name);
+            $('#preview-status').text("الحالة الشخصية: " + currentUser.status);
+            $('#preview-avatar').attr('src', currentUser.avatar);
+            $('#edit-avatar-url').val(currentUser.avatar);
+            $('#edit-status-text').val(currentUser.status);
+        }
+
+        function applyDeco(type) {
+            let clean = currentUser.name.replace(/[👑✨♛🔥亗⚡꧁꧂]/g, '').trim();
+            if (type === 1) currentUser.name = `👑 ${clean} 👑`;
+            if (type === 2) currentUser.name = `✨ ♛${clean}♛ ✨`;
+            if (type === 3) currentUser.name = `🔥 亗${clean}亗 🔥`;
+            if (type === 4) currentUser.name = `⚡ ꧁${clean}꧂ ⚡`;
+            updateProfileCard();
+        }
+
+        function saveProfileChanges() {
+            let newUrl = $('#edit-avatar-url').val().trim();
+            let newStatus = $('#edit-status-text').val().trim();
+
+            if (newUrl) currentUser.avatar = newUrl;
+            if (newStatus) currentUser.status = newStatus;
+
+            updateProfileCard();
+            closeModal('profile-modal');
+            alert("تم حفظ البروفايل بنجاح!");
+        }
+
+        /* WALL LOGIC */
+        function renderWallPosts() {
+            let html = "";
+            window.WALL_POSTS.forEach(p => {
+                html += `
+                    <div style="background: rgba(255,255,255,0.04); border-radius: 10px; padding: 10px; border: 1px solid rgba(255,255,255,0.08);">
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 5px;">
+                            <span style="color: var(--primary-gold); font-weight: bold;">${p.author}</span>
+                            <span style="color: #777;">${p.time}</span>
+                        </div>
+                        <div style="font-size: 12px; color: #eee; margin-bottom: 8px;">${p.text}</div>
+                        <div style="font-size: 10px; color: var(--accent-blue); cursor: pointer;" onclick="this.innerText = '❤️ ' + (${p.likes} + 1) + ' إعجاب'">❤️ ${p.likes} إعجاب</div>
+                    </div>
+                `;
+            });
+            $('#wall-posts-container').html(html);
+        }
+
+        function addWallPost() {
+            let text = $('#wall-post-input').val().trim();
+            if (text) {
+                window.WALL_POSTS.unshift({ id: Date.now(), author: currentUser.name, text: text, time: "الان", likes: 0 });
+                renderWallPosts();
+                $('#wall-post-input').val('');
+            }
+        }
+
+        function showRules() {
+            alert("قوانين شات حمودي للجوال:\n1. الترحيب بالجميع والاحترام المتبادل.\n2. يمنع التشهير والإساءة.\n3. الالتزام بتوجيهات لوكا هوست والإدارة.");
+        }
+    </script>
+</body>
+</html>
